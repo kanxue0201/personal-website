@@ -1,7 +1,7 @@
 import { getPostsMeta } from '@/lib/notes';
 import { projects } from '@/lib/content';
 import Hero from '@/components/Hero';
-import ProjectScene from '@/components/ProjectScene';
+import WorkGrid from '@/components/WorkGrid';
 import StackDiagram from '@/components/StackDiagram';
 import Changelog from '@/components/Changelog';
 import Stats from '@/components/Stats';
@@ -22,21 +22,19 @@ export default function HomePage() {
           <div className="shell">
             <header className="section-head">
               <div className="section-head__row">
-                <p className="eyebrow">01 — 工作</p>
+                <p className="eyebrow">01 — 作品</p>
                 <h2 className="t-display" id="work-title">
-                  三件东西，三个判断
+                  六件东西，六个判断
                 </h2>
               </div>
               <p className="t-lead">
-                每个项目占一整屏：问题、方案、技术决策、结果。往下滚，四拍会依次出现。
+                先扫一眼。点开任意一张，问题、方案、技术决策、结果四拍依次展开；全部作品也在「作品」栏。
               </p>
             </header>
+
+            <WorkGrid projects={projects} compact />
           </div>
         </div>
-
-        {projects.map((project) => (
-          <ProjectScene key={project.slug} project={project} />
-        ))}
       </section>
 
       <section id="stack" className="band" aria-labelledby="stack-title">

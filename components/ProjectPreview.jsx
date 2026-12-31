@@ -503,54 +503,50 @@ function ThisSiteBeat0() {
 }
 
 function ThisSiteBeat1() {
-  // 方案：滚动叙事结构
+  // 方案：作品卡片点开长成复盘弹层
   return (
     <g>
       <text x="36" y="58" fontFamily={MONO} fontSize="9" fill={muted}>
-        滚动叙事 · 一屏钉住，四拍切换
+        作品卡片 · 点开长成复盘弹层
       </text>
 
-      {/* 左边：文字区 */}
-      <rect x="36" y="80" width="280" height="280" rx="12" fill={surface} stroke={line} />
-      <text x="56" y="108" fontFamily={MONO} fontSize="9" fill={muted}>左栏 · 文字</text>
+      {/* 左边：竖排三张作品卡片 */}
+      <rect x="36" y="88" width="240" height="72" rx="10" fill={surface} stroke={line} />
+      <rect x="52" y="100" width="64" height="48" rx="6" fill={paper} stroke={line} />
+      <rect x="132" y="106" width="120" height="7" rx="3" fill={lineStrong} />
+      <rect x="132" y="122" width="90" height="5" rx="2" fill={line} />
+      <rect x="36" y="172" width="240" height="72" rx="10" fill={surface} stroke={accent} />
+      <rect x="52" y="184" width="64" height="48" rx="6" fill={paper} stroke={line} />
+      <rect x="132" y="190" width="120" height="7" rx="3" fill={lineStrong} />
+      <rect x="132" y="206" width="90" height="5" rx="2" fill={line} />
+      <rect x="36" y="256" width="240" height="72" rx="10" fill={surface} stroke={line} />
+      <rect x="52" y="268" width="64" height="48" rx="6" fill={paper} stroke={line} />
+      <rect x="132" y="274" width="120" height="7" rx="3" fill={lineStrong} />
+      <rect x="132" y="290" width="90" height="5" rx="2" fill={line} />
 
-      <rect x="56" y="126" width="60" height="8" rx="4" fill={accent} />
-      <text x="126" y="134" fontFamily={SANS} fontSize="10" fill={muted}>问题</text>
+      {/* 共享元素放大 */}
+      <line x1="276" y1="208" x2="340" y2="208" stroke={accent} strokeWidth="1.5" strokeDasharray="4 3" />
 
-      <rect x="56" y="150" width="220" height="5" rx="2" fill={line} />
-      <rect x="56" y="164" width="200" height="5" rx="2" fill={line} />
-      <rect x="56" y="178" width="180" height="5" rx="2" fill={line} />
-
-      <rect x="56" y="206" width="60" height="8" rx="4" fill={lineStrong} />
-      <text x="126" y="214" fontFamily={SANS} fontSize="10" fill={muted}>方案</text>
-
-      <rect x="56" y="232" width="220" height="5" rx="2" fill={line} />
-      <rect x="56" y="246" width="190" height="5" rx="2" fill={line} />
-
-      <rect x="56" y="274" width="60" height="8" rx="4" fill={lineStrong} />
-      <text x="126" y="282" fontFamily={SANS} fontSize="10" fill={muted}>技术决策</text>
-
-      <rect x="56" y="300" width="220" height="5" rx="2" fill={line} />
-      <rect x="56" y="314" width="170" height="5" rx="2" fill={line} />
-
-      {/* 右边：预览区 */}
-      <rect x="340" y="80" width="260" height="280" rx="12" fill={surface} stroke={line} />
-      <text x="360" y="108" fontFamily={MONO} fontSize="9" fill={muted}>右栏 · 预览</text>
-
-      <rect x="360" y="126" width="220" height="120" rx="10" fill={paper} stroke={line} />
-      <rect x="380" y="146" width="100" height="8" rx="4" fill={lineStrong} />
-      <rect x="380" y="164" width="160" height="5" rx="2" fill={line} />
-      <rect x="380" y="178" width="140" height="5" rx="2" fill={line} />
-      <rect x="380" y="200" width="60" height="20" rx="10" fill={accent} />
-
-      {/* 滚动指示 */}
-      <line x1="470" y1="260" x2="470" y2="340" stroke={line} strokeWidth="2" />
-      <circle cx="470" cy="280" r="5" fill={accent} />
-      <circle cx="470" cy="305" r="3" fill={lineStrong} />
-      <circle cx="470" cy="330" r="3" fill={line} />
+      {/* 右边：长成的复盘弹层 */}
+      <rect x="340" y="88" width="264" height="272" rx="16" fill={paper} stroke={accent} />
+      <text x="580" y="112" fontFamily={SANS} fontSize="12" fill={muted} textAnchor="middle">✕</text>
+      <rect x="360" y="130" width="64" height="18" rx="9" fill={accent} />
+      <text x="392" y="143" fontFamily={SANS} fontSize="9" fill={accentInk} textAnchor="middle">问题</text>
+      <rect x="436" y="132" width="150" height="5" rx="2" fill={line} />
+      <rect x="436" y="144" width="120" height="5" rx="2" fill={line} />
+      <rect x="360" y="188" width="64" height="18" rx="9" fill={lineStrong} />
+      <text x="392" y="201" fontFamily={SANS} fontSize="9" fill={ink} textAnchor="middle">方案</text>
+      <rect x="436" y="190" width="150" height="5" rx="2" fill={line} />
+      <rect x="436" y="202" width="110" height="5" rx="2" fill={line} />
+      <rect x="360" y="246" width="64" height="18" rx="9" fill={lineStrong} />
+      <text x="392" y="259" fontFamily={SANS} fontSize="9" fill={ink} textAnchor="middle">技术决策</text>
+      <rect x="436" y="248" width="150" height="5" rx="2" fill={line} />
+      <rect x="360" y="304" width="64" height="18" rx="9" fill={lineStrong} />
+      <text x="392" y="317" fontFamily={SANS} fontSize="9" fill={ink} textAnchor="middle">结果</text>
+      <rect x="436" y="306" width="150" height="5" rx="2" fill={line} />
 
       <text x="36" y="378" fontFamily={MONO} fontSize="9" fill={muted}>
-        滚动钉住 · 左边换文字，右边跟着轻轻动
+        首页速览，点开走拦截路由长成复盘 · 底下那页不卸载
       </text>
     </g>
   );
@@ -657,7 +653,7 @@ function ThisSiteBeat3() {
       {/* 右栏：数据面板 */}
       <rect x="340" y="140" width="240" height="150" rx="16" fill={surface} stroke={line} />
       <text x="360" y="166" fontFamily={MONO} fontSize="9" fill={muted}>
-        3 个项目
+        6 个项目
       </text>
       <text x="360" y="196" fontFamily={MONO} fontSize="28" fontWeight="700" fill={ink}>
         1
@@ -667,7 +663,7 @@ function ThisSiteBeat3() {
       </text>
       <rect x="360" y="232" width="200" height="1" fill={line} />
       <text x="360" y="256" fontFamily={MONO} fontSize="9" fill={muted}>
-        6 条路由 · 6 段叙事
+        6 条路由 · 速览 + 复盘
       </text>
       <text x="360" y="274" fontFamily={MONO} fontSize="9" fill={muted}>
         0 字库 · 0 张位图
@@ -684,7 +680,556 @@ function ThisSiteBeat3() {
       ))}
 
       <text x="36" y="366" fontFamily={MONO} fontSize="9" fill={muted}>
-        单页六段叙事 · 深浅色都过 WCAG AA
+        首页速览 + 作品栏复盘 · 深浅色都过 WCAG AA
+      </text>
+    </g>
+  );
+}
+
+/* ==================== Element Ref · 元素引用 ==================== */
+
+function ElementRefBeat0() {
+  // 问题：改哪里说不清
+  return (
+    <g>
+      <text x="36" y="58" fontFamily={MONO} fontSize="9" fill={muted}>
+        改网页最难说清的是「改哪里」
+      </text>
+
+      {/* 浏览器窗口 */}
+      <rect x="36" y="80" width="360" height="280" rx="12" fill={paper} stroke={line} />
+      <circle cx="54" cy="96" r="3" fill={line} />
+      <circle cx="66" cy="96" r="3" fill={line} />
+      <circle cx="78" cy="96" r="3" fill={lineStrong} />
+      <rect x="96" y="90" width="280" height="12" rx="6" fill={surface} stroke={line} />
+      <line x1="36" y1="110" x2="396" y2="110" stroke={line} />
+
+      <rect x="56" y="128" width="140" height="10" rx="5" fill={lineStrong} />
+      <rect x="56" y="150" width="300" height="5" rx="2" fill={line} />
+      <rect x="56" y="162" width="260" height="5" rx="2" fill={line} />
+      <rect x="56" y="174" width="280" height="5" rx="2" fill={line} />
+
+      {/* 被高亮的目标元素 */}
+      <rect x="56" y="200" width="180" height="44" rx="8" fill={surface} stroke={accent} strokeWidth="1.5" />
+      <rect x="68" y="212" width="100" height="6" rx="3" fill={lineStrong} />
+      <rect x="68" y="226" width="140" height="5" rx="2" fill={line} />
+      <circle cx="56" cy="200" r="4" fill={accent} />
+      <rect x="244" y="192" width="76" height="18" rx="9" fill={accent} />
+      <text x="282" y="205" fontFamily={SANS} fontSize="9" fill={accentInk} textAnchor="middle">改这里？</text>
+
+      {/* 右边：手写选择器的混乱 */}
+      <text x="420" y="130" fontFamily={MONO} fontSize="9" fill={muted}>.hero .title ???</text>
+      <line x1="420" y1="127" x2="560" y2="127" stroke={lineStrong} />
+      <text x="420" y="158" fontFamily={MONO} fontSize="9" fill={muted}>#main &gt; div:nth-of-type(2)</text>
+      <line x1="420" y1="155" x2="590" y2="155" stroke={lineStrong} />
+      <text x="420" y="186" fontFamily={MONO} fontSize="9" fill={muted}>截图 + 手画箭头</text>
+      <text x="480" y="266" fontFamily={SANS} fontSize="40" fontWeight="700" fill={line} textAnchor="middle">?</text>
+
+      <text x="36" y="378" fontFamily={MONO} fontSize="9" fill={muted}>
+        位置说不清，模型只能猜
+      </text>
+    </g>
+  );
+}
+
+function ElementRefBeat1() {
+  // 方案：点选元素，打包上下文送进模型
+  return (
+    <g>
+      <text x="36" y="58" fontFamily={MONO} fontSize="9" fill={muted}>
+        点选元素，把「改哪里、改成什么」交给模型
+      </text>
+
+      {/* 左：右栏浏览器 */}
+      <rect x="36" y="80" width="280" height="280" rx="12" fill={surface} stroke={line} />
+      <rect x="56" y="100" width="240" height="6" rx="3" fill={line} />
+      <rect x="56" y="114" width="200" height="6" rx="3" fill={line} />
+      <rect x="56" y="150" width="120" height="36" rx="8" fill={paper} stroke={accent} strokeWidth="1.5" />
+      <rect x="56" y="128" width="92" height="18" rx="9" fill={accent} />
+      <text x="102" y="141" fontFamily={SANS} fontSize="9" fill={accentInk} textAnchor="middle">① 改标题</text>
+      <rect x="190" y="210" width="106" height="70" rx="6" fill="none" stroke={accent} strokeDasharray="4 3" />
+      <text x="190" y="296" fontFamily={MONO} fontSize="8" fill={muted}>Shift 框选区域</text>
+      <text x="56" y="330" fontFamily={MONO} fontSize="8" fill={muted}>Alt 点击选父元素</text>
+      <rect x="56" y="240" width="60" height="40" rx="6" fill={paper} stroke={line} />
+      <path d="M60 272 l14 -14 l10 10 l8 -8 l12 12" stroke={lineStrong} fill="none" />
+      <circle cx="100" cy="252" r="3" fill={lineStrong} />
+      <text x="124" y="264" fontFamily={MONO} fontSize="8" fill={muted}>截图附件</text>
+
+      <text x="331" y="225" fontFamily={SANS} fontSize="16" fill={lineStrong} textAnchor="middle">→</text>
+
+      {/* 右：打包的上下文 */}
+      <rect x="346" y="80" width="258" height="280" rx="12" fill={surface} stroke={accent} />
+      <text x="366" y="108" fontFamily={SANS} fontSize="11" fontWeight="600" fill={ink}>送进模型的上下文</text>
+      {[
+        ['选择器', 130], ['HTML', 158], ['样式', 186], ['截图', 214], ['页面地址', 242],
+      ].map(([label, y]) => (
+        <g key={label}>
+          <circle cx="370" cy={y - 4} r="3" fill={accent} />
+          <text x="382" y={y} fontFamily={MONO} fontSize="9" fill={muted}>{label}</text>
+          <rect x="470" y={y - 8} width="110" height="5" rx="2" fill={line} />
+        </g>
+      ))}
+      <rect x="366" y="280" width="218" height="32" rx="16" fill={accent} />
+      <text x="475" y="301" fontFamily={SANS} fontSize="11" fontWeight="500" fill={accentInk} textAnchor="middle">连同要求一起发送</text>
+
+      <text x="36" y="378" fontFamily={MONO} fontSize="9" fill={muted}>
+        插件负责说清改哪里，改代码的是模型
+      </text>
+    </g>
+  );
+}
+
+function ElementRefBeat2() {
+  // 技术决策：三层拆开，统一编号对齐
+  return (
+    <g>
+      <text x="36" y="58" fontFamily={MONO} fontSize="9" fill={muted}>
+        三层拆开，统一编号对齐
+      </text>
+
+      <rect x="36" y="84" width="176" height="96" rx="12" fill={surface} stroke={line} />
+      <text x="124" y="112" fontFamily={SANS} fontSize="11" fontWeight="600" fill={ink} textAnchor="middle">页面端</text>
+      <text x="124" y="132" fontFamily={MONO} fontSize="8" fill={muted} textAnchor="middle">注入脚本 · 接口 v155</text>
+      <rect x="56" y="148" width="136" height="5" rx="2" fill={line} />
+      <rect x="56" y="160" width="100" height="5" rx="2" fill={line} />
+
+      <rect x="232" y="84" width="176" height="96" rx="12" fill={surface} stroke={accent} />
+      <text x="320" y="112" fontFamily={SANS} fontSize="11" fontWeight="600" fill={ink} textAnchor="middle">宿主端</text>
+      <text x="320" y="132" fontFamily={MONO} fontSize="8" fill={accent} textAnchor="middle">本机路由 · 记录存本机</text>
+      <rect x="252" y="148" width="136" height="5" rx="2" fill={line} />
+      <rect x="252" y="160" width="100" height="5" rx="2" fill={line} />
+
+      <rect x="428" y="84" width="176" height="96" rx="12" fill={surface} stroke={line} />
+      <text x="516" y="112" fontFamily={SANS} fontSize="11" fontWeight="600" fill={ink} textAnchor="middle">界面端</text>
+      <text x="516" y="132" fontFamily={MONO} fontSize="8" fill={muted} textAnchor="middle">标注胶囊 · 批注条</text>
+      <rect x="448" y="148" width="136" height="5" rx="2" fill={line} />
+      <rect x="448" y="160" width="100" height="5" rx="2" fill={line} />
+
+      <line x1="212" y1="132" x2="232" y2="132" stroke={lineStrong} strokeWidth="1.5" />
+      <line x1="408" y1="132" x2="428" y2="132" stroke={lineStrong} strokeWidth="1.5" />
+
+      <rect x="36" y="204" width="568" height="72" rx="12" fill={surface} stroke={line} />
+      <text x="56" y="230" fontFamily={SANS} fontSize="11" fontWeight="500" fill={ink}>同一轮标注，编号跨页对齐</text>
+      <circle cx="70" cy="254" r="10" fill={accent} />
+      <text x="70" y="258" fontFamily={MONO} fontSize="9" fill={accentInk} textAnchor="middle">1</text>
+      <circle cx="110" cy="254" r="10" fill={accent} />
+      <text x="110" y="258" fontFamily={MONO} fontSize="9" fill={accentInk} textAnchor="middle">2</text>
+      <circle cx="150" cy="254" r="10" fill={accent} />
+      <text x="150" y="258" fontFamily={MONO} fontSize="9" fill={accentInk} textAnchor="middle">3</text>
+      <text x="180" y="258" fontFamily={MONO} fontSize="9" fill={muted}>换页接着编号 · 关拾取保留胶囊</text>
+
+      <rect x="36" y="296" width="568" height="48" rx="12" fill={surface} stroke={line} />
+      <circle cx="60" cy="314" r="3" fill={accent} />
+      <text x="74" y="318" fontFamily={SANS} fontSize="10" fill={muted}>快速连点不撞号 · 删除后重排</text>
+      <circle cx="60" cy="334" r="3" fill={accent} />
+      <text x="74" y="338" fontFamily={SANS} fontSize="10" fill={muted}>旧页面与新宿主可同时运行</text>
+
+      <text x="36" y="378" fontFamily={MONO} fontSize="9" fill={muted}>
+        编号是三层之间的共同语言
+      </text>
+    </g>
+  );
+}
+
+function ElementRefBeat3() {
+  // 结果：已发布的插件
+  return (
+    <g>
+      <text x="36" y="58" fontFamily={MONO} fontSize="9" fill={muted}>
+        已发布到 npm 与 GitHub Release
+      </text>
+
+      <rect x="36" y="80" width="300" height="200" rx="12" fill={paper} stroke={line} />
+      <text x="56" y="108" fontFamily={MONO} fontSize="9" fill={muted}>npm · MIT</text>
+      <text x="56" y="140" fontFamily={SANS} fontSize="16" fontWeight="700" fill={ink}>dsh-element-ref</text>
+      <rect x="56" y="156" width="80" height="24" rx="12" fill={accent} />
+      <text x="96" y="172" fontFamily={MONO} fontSize="10" fill={accentInk} textAnchor="middle">0.18.1</text>
+      <rect x="56" y="196" width="240" height="5" rx="2" fill={line} />
+      <rect x="56" y="210" width="200" height="5" rx="2" fill={line} />
+      <rect x="56" y="224" width="220" height="5" rx="2" fill={line} />
+      <circle cx="280" cy="110" r="16" fill={accent} opacity="0.1" />
+      <circle cx="280" cy="110" r="10" fill={accent} />
+      <text x="280" y="115" fontFamily={SANS} fontSize="12" fontWeight="700" fill={accentInk} textAnchor="middle">✓</text>
+      <text x="280" y="146" fontFamily={SANS} fontSize="10" fontWeight="600" fill={ink} textAnchor="middle">已发布</text>
+
+      {/* 三个模型工具 */}
+      {[
+        ['element_ref_details', '读取标注与截图', 80],
+        ['element_ref_resolve', '核对选择器仍命中', 148],
+        ['element_ref_verify', '改完按预期校验', 216],
+      ].map(([name, sub, y]) => (
+        <g key={name}>
+          <rect x="360" y={y} width="244" height="56" rx="12" fill={surface} stroke={line} />
+          <circle cx="376" cy={y + 22} r="3" fill={accent} />
+          <text x="388" y={y + 26} fontFamily={MONO} fontSize="10" fill={ink}>{name}</text>
+          <text x="388" y={y + 44} fontFamily={MONO} fontSize="8" fill={muted}>{sub}</text>
+        </g>
+      ))}
+
+      <rect x="36" y="300" width="568" height="44" rx="12" fill={surface} stroke={line} />
+      <text x="56" y="326" fontFamily={SANS} fontSize="10" fill={muted}>桌面 DSH 右栏浏览器 · 网页版与外部浏览器有边界</text>
+
+      <text x="36" y="378" fontFamily={MONO} fontSize="9" fill={muted}>
+        插件说清改哪里，改代码的是模型
+      </text>
+    </g>
+  );
+}
+
+/* ==================== 群星日记 · Astra Diary ==================== */
+
+function AstraDiaryBeat0() {
+  // 问题：长文字列表看不清状态
+  return (
+    <g>
+      <text x="36" y="58" fontFamily={MONO} fontSize="9" fill={muted}>
+        记录只要几秒，回看却看不清
+      </text>
+
+      <rect x="36" y="80" width="300" height="280" rx="12" fill={surface} stroke={line} />
+      {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => {
+        const y = 108 + i * 32;
+        return (
+          <g key={i}>
+            <text x="56" y={y} fontFamily={MONO} fontSize="8" fill={muted}>12-{String(i + 1).padStart(2, "0")}</text>
+            <rect x="100" y={y - 8} width={200 - (i % 3) * 30} height="5" rx="2" fill={line} />
+            <rect x="100" y={y + 2} width={160 - (i % 4) * 20} height="5" rx="2" fill={line} />
+          </g>
+        );
+      })}
+
+      <text x="400" y="150" fontFamily={SANS} fontSize="26" fontWeight="700" fill={line}>最近发生了</text>
+      <text x="400" y="186" fontFamily={SANS} fontSize="26" fontWeight="700" fill={line}>什么？</text>
+      <rect x="400" y="206" width="160" height="5" rx="2" fill={line} />
+      <rect x="400" y="220" width="120" height="5" rx="2" fill={line} />
+      {/* 没有上色的日历 */}
+      {[0, 1, 2, 3].map((r) =>
+        [0, 1, 2, 3, 4, 5, 6].map((c) => (
+          <rect key={r + "-" + c} x={400 + c * 24} y={250 + r * 24} width="16" height="16" rx="3" fill={line} />
+        ))
+      )}
+
+      <text x="36" y="378" fontFamily={MONO} fontSize="9" fill={muted}>
+        一长串文字，拼不出最近的状态
+      </text>
+    </g>
+  );
+}
+
+function AstraDiaryBeat1() {
+  // 方案：情绪点阵 + 日历 + 光谱节律
+  return (
+    <g>
+      <text x="36" y="58" fontFamily={MONO} fontSize="9" fill={muted}>
+        选心情写几句，拼成自己的心象
+      </text>
+
+      <text x="56" y="92" fontFamily={MONO} fontSize="8" fill={muted}>12 种情绪 · 强度默认 3</text>
+      {[0, 1, 2].map((r) =>
+        [0, 1, 2, 3].map((c) => {
+          const sel = r === 0 && c === 1;
+          return (
+            <circle key={r + "-" + c} cx={64 + c * 40} cy={116 + r * 36} r="9"
+              fill={sel ? accent : r === 1 ? lineStrong : line} stroke={sel ? accent : line} />
+          );
+        })
+      )}
+
+      <rect x="280" y="80" width="324" height="120" rx="12" fill={surface} stroke={line} />
+      <text x="300" y="100" fontFamily={MONO} fontSize="8" fill={muted}>日历回看</text>
+      {[0, 1, 2, 3].map((r) =>
+        [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((c) => (
+          <rect key={r + "-" + c} x={300 + c * 29} y={112 + r * 21} width="16" height="16" rx="3"
+            fill={accent} opacity={[0.15, 0.35, 0.6, 1][(r + c) % 4]} />
+        ))
+      )}
+
+      <rect x="36" y="220" width="280" height="140" rx="12" fill={surface} stroke={line} />
+      <text x="56" y="242" fontFamily={MONO} fontSize="8" fill={muted}>情绪光谱</text>
+      {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+        <rect key={i} x={56 + i * 32} y={330 - [40, 70, 55, 90, 60, 35, 75, 50][i]} width="18"
+          height={[40, 70, 55, 90, 60, 35, 75, 50][i]} rx="3" fill={accent} opacity={0.3 + (i % 4) * 0.2} />
+      ))}
+
+      <rect x="336" y="220" width="268" height="140" rx="12" fill={surface} stroke={line} />
+      <text x="356" y="242" fontFamily={MONO} fontSize="8" fill={muted}>节律热力</text>
+      {[0, 1, 2].map((r) =>
+        [0, 1, 2, 3, 4, 5, 6].map((c) => (
+          <rect key={r + "-" + c} x={356 + c * 33} y={256 + r * 22} width="24" height="14" rx="3"
+            fill={accent} opacity={[0.2, 0.5, 0.8][(r + c) % 3]} />
+        ))
+      )}
+      <rect x="356" y="330" width="52" height="18" rx="9" fill={accent} />
+      <text x="382" y="343" fontFamily={MONO} fontSize="8" fill={accentInk} textAnchor="middle">近7天</text>
+      <rect x="416" y="330" width="52" height="18" rx="9" fill="none" stroke={line} />
+      <text x="442" y="343" fontFamily={MONO} fontSize="8" fill={muted} textAnchor="middle">30天</text>
+      <rect x="476" y="330" width="52" height="18" rx="9" fill="none" stroke={line} />
+      <text x="502" y="343" fontFamily={MONO} fontSize="8" fill={muted} textAnchor="middle">全部</text>
+
+      <text x="36" y="378" fontFamily={MONO} fontSize="9" fill={muted}>
+        近 7 天 / 30 天 / 全部，主导情绪一眼可见
+      </text>
+    </g>
+  );
+}
+
+function AstraDiaryBeat2() {
+  // 技术决策：一份 dist 两端用，记录默认私密
+  return (
+    <g>
+      <text x="36" y="58" fontFamily={MONO} fontSize="9" fill={muted}>
+        一份 dist 两端用，记录默认私密
+      </text>
+
+      <rect x="232" y="80" width="176" height="56" rx="12" fill={surface} stroke={accent} />
+      <text x="320" y="104" fontFamily={SANS} fontSize="11" fontWeight="600" fill={ink} textAnchor="middle">同一份 dist</text>
+      <text x="320" y="122" fontFamily={MONO} fontSize="8" fill={muted} textAnchor="middle">Vite 构建</text>
+      <line x1="320" y1="136" x2="160" y2="168" stroke={lineStrong} strokeWidth="1.5" />
+      <line x1="320" y1="136" x2="480" y2="168" stroke={lineStrong} strokeWidth="1.5" />
+
+      <rect x="60" y="168" width="200" height="72" rx="12" fill={surface} stroke={line} />
+      <text x="160" y="196" fontFamily={SANS} fontSize="11" fontWeight="600" fill={ink} textAnchor="middle">Web · PWA</text>
+      <text x="160" y="216" fontFamily={MONO} fontSize="8" fill={muted} textAnchor="middle">离线可用</text>
+      <rect x="380" y="168" width="200" height="72" rx="12" fill={surface} stroke={line} />
+      <text x="480" y="196" fontFamily={SANS} fontSize="11" fontWeight="600" fill={ink} textAnchor="middle">Android · Capacitor</text>
+      <text x="480" y="216" fontFamily={MONO} fontSize="8" fill={muted} textAnchor="middle">6.0+ · 无多余权限</text>
+
+      <rect x="36" y="260" width="568" height="56" rx="12" fill={surface} stroke={line} />
+      <text x="56" y="284" fontFamily={SANS} fontSize="10" fontWeight="500" fill={ink}>记录默认私密</text>
+      <text x="56" y="304" fontFamily={MONO} fontSize="9" fill={muted}>「宇宙」单独成层 · 主动发布才进入 · 本机存储</text>
+
+      <rect x="36" y="330" width="220" height="28" rx="14" fill="none" stroke={line} />
+      <circle cx="56" cy="344" r="3" fill={accent} />
+      <text x="70" y="348" fontFamily={MONO} fontSize="9" fill={muted}>&gt;50ms 帧：9 → 2</text>
+
+      <text x="36" y="378" fontFamily={MONO} fontSize="9" fill={muted}>
+        公开广场是展示层，不是多人服务器
+      </text>
+    </g>
+  );
+}
+
+function AstraDiaryBeat3() {
+  // 结果：Release 与验证徽章
+  return (
+    <g>
+      <text x="36" y="58" fontFamily={MONO} fontSize="9" fill={muted}>
+        2026-12-21 记录的验证结果
+      </text>
+
+      {/* 手机 mockup */}
+      <rect x="60" y="76" width="180" height="300" rx="26" fill={paper} stroke={line} />
+      <rect x="126" y="88" width="48" height="6" rx="3" fill={lineStrong} />
+      <circle cx="96" cy="124" r="8" fill={accent} />
+      <circle cx="124" cy="124" r="8" fill={lineStrong} />
+      <circle cx="152" cy="124" r="8" fill={line} />
+      <circle cx="180" cy="124" r="8" fill={line} />
+      {[0, 1, 2, 3].map((r) =>
+        [0, 1, 2, 3, 4].map((c) => (
+          <rect key={r + "-" + c} x={80 + c * 28} y={150 + r * 28} width="20" height="20" rx="4"
+            fill={accent} opacity={[0.2, 0.5, 0.8, 1][(r + c) % 4]} />
+        ))
+      )}
+      <rect x="80" y="320" width="140" height="32" rx="16" fill={accent} />
+      <text x="150" y="341" fontFamily={SANS} fontSize="11" fontWeight="500" fill={accentInk} textAnchor="middle">记一笔</text>
+
+      {/* Release 卡片 */}
+      <rect x="280" y="80" width="324" height="130" rx="12" fill={surface} stroke={line} />
+      <text x="300" y="106" fontFamily={MONO} fontSize="9" fill={muted}>GitHub Release</text>
+      <text x="300" y="134" fontFamily={SANS} fontSize="14" fontWeight="700" fill={ink}>v6.1.0</text>
+      <text x="300" y="158" fontFamily={MONO} fontSize="9" fill={muted}>Android 8.09 MiB</text>
+      <text x="300" y="178" fontFamily={MONO} fontSize="9" fill={muted}>Web 静态包 · PWA 离线</text>
+      <circle cx="560" cy="110" r="14" fill={accent} />
+      <text x="560" y="115" fontFamily={SANS} fontSize="12" fontWeight="700" fill={accentInk} textAnchor="middle">✓</text>
+
+      {/* 测试徽章 */}
+      {[
+        ['Vitest', '98/98', 280], ['Playwright', '26/26', 392], ['axe', '0 违规', 504],
+      ].map(([name, val, x]) => (
+        <g key={name}>
+          <rect x={x} y="230" width="100" height="40" rx="10" fill={surface} stroke={line} />
+          <text x={x + 50} y="248" fontFamily={MONO} fontSize="9" fill={ink} textAnchor="middle">{name}</text>
+          <text x={x + 50} y="264" fontFamily={MONO} fontSize="9" fill={accent} textAnchor="middle">{val}</text>
+        </g>
+      ))}
+
+      <rect x="280" y="290" width="324" height="48" rx="12" fill={surface} stroke={line} />
+      <text x="300" y="310" fontFamily={MONO} fontSize="8" fill={muted}>包名 com.weilan.journal 保留旧名</text>
+      <text x="300" y="326" fontFamily={MONO} fontSize="8" fill={muted}>为兼容已有数据 · 品牌已改群星日记</text>
+
+      <text x="36" y="378" fontFamily={MONO} fontSize="9" fill={muted}>
+        Android 包与 Web 包已随 Release 发布
+      </text>
+    </g>
+  );
+}
+
+/* ==================== 见好就收 · 盒老板的午夜热线 ==================== */
+
+function BoxHotlineBeat0() {
+  // 问题：报价不透明
+  return (
+    <g>
+      <text x="36" y="58" fontFamily={MONO} fontSize="9" fill={muted}>
+        报价靠藏起来的随机数，玩家没法理解
+      </text>
+
+      {/* 26 只盒子 */}
+      {Array.from({ length: 26 }).map((_, i) => {
+        const c = i % 6, r = Math.floor(i / 6);
+        const mine = i === 9;
+        return (
+          <g key={i}>
+            <rect x={56 + c * 36} y={96 + r * 34} width="28" height="24" rx="4"
+              fill={surface} stroke={mine ? accent : line} strokeWidth={mine ? 1.5 : 1} />
+            <text x={70 + c * 36} y={112 + r * 34} fontFamily={MONO} fontSize="7" fill={muted} textAnchor="middle">{i + 1}</text>
+          </g>
+        );
+      })}
+
+      {/* 报价电话 */}
+      <rect x="420" y="100" width="160" height="64" rx="12" fill={surface} stroke={accent} />
+      <text x="500" y="140" fontFamily={SANS} fontSize="24" fill={accent} textAnchor="middle">☎</text>
+      <text x="500" y="190" fontFamily={SANS} fontSize="12" fontWeight="600" fill={ink} textAnchor="middle">报价电话</text>
+      <text x="500" y="250" fontFamily={SANS} fontSize="36" fontWeight="700" fill={line} textAnchor="middle">?</text>
+      <text x="500" y="280" fontFamily={MONO} fontSize="9" fill={muted} textAnchor="middle">接不接？</text>
+      <rect x="420" y="300" width="160" height="40" rx="8" fill={surface} stroke={line} strokeDasharray="4 3" />
+      <text x="500" y="324" fontFamily={MONO} fontSize="9" fill={muted} textAnchor="middle">随机数藏在这里</text>
+
+      <text x="36" y="378" fontFamily={MONO} fontSize="9" fill={muted}>
+        给得多给得少，说不清为什么
+      </text>
+    </g>
+  );
+}
+
+function BoxHotlineBeat1() {
+  // 方案：26 盒 9 轮 9 次报价
+  return (
+    <g>
+      <text x="36" y="58" fontFamily={MONO} fontSize="9" fill={muted}>
+        26 盒 · 9 轮 · 9 次报价，见好就收还是再开一只
+      </text>
+
+      {/* 盒子网格：已开/未开/命定盒 */}
+      {Array.from({ length: 26 }).map((_, i) => {
+        const c = i % 6, r = Math.floor(i / 6);
+        const opened = [0, 3, 7, 12, 18].includes(i);
+        const mine = i === 9;
+        return (
+          <rect key={i} x={56 + c * 36} y={96 + r * 34} width="28" height="24" rx="4"
+            fill={mine ? accent : surface} opacity={opened ? 0.35 : mine ? 0.2 : 1}
+            stroke={mine ? accent : opened ? line : lineStrong} strokeWidth={mine ? 1.5 : 1} />
+        );
+      })}
+      <rect x="56" y="280" width="14" height="12" rx="3" fill={surface} stroke={lineStrong} />
+      <text x="78" y="290" fontFamily={MONO} fontSize="8" fill={muted}>未开</text>
+      <rect x="120" y="280" width="14" height="12" rx="3" fill={surface} stroke={line} opacity="0.35" />
+      <text x="142" y="290" fontFamily={MONO} fontSize="8" fill={muted}>已开</text>
+      <rect x="184" y="280" width="14" height="12" rx="3" fill={accent} opacity="0.2" stroke={accent} />
+      <text x="206" y="290" fontFamily={MONO} fontSize="8" fill={muted}>命定盒</text>
+      <text x="56" y="320" fontFamily={MONO} fontSize="8" fill={muted}>首开前可换命定盒 · 之后锁定</text>
+
+      {/* 9 轮开盒数 */}
+      <text x="400" y="100" fontFamily={MONO} fontSize="9" fill={muted}>每轮开盒数</text>
+      {[6, 5, 4, 3, 2, 1, 1, 1, 1].map((n, i) => {
+        const c = i % 3, r = Math.floor(i / 3);
+        const cur = i === 3;
+        return (
+          <g key={i}>
+            <rect x={400 + c * 40} y={116 + r * 30} width="30" height="22" rx="6"
+              fill={cur ? accent : surface} stroke={cur ? accent : line} />
+            <text x={415 + c * 40} y={131 + r * 30} fontFamily={MONO} fontSize="9"
+              fill={cur ? accentInk : muted} textAnchor="middle">{n}</text>
+          </g>
+        );
+      })}
+
+      <rect x="400" y="230" width="204" height="60" rx="12" fill={surface} stroke={accent} />
+      <text x="502" y="256" fontFamily={SANS} fontSize="11" fontWeight="600" fill={ink} textAnchor="middle">第 N 通报价</text>
+      <text x="502" y="276" fontFamily={MONO} fontSize="9" fill={accent} textAnchor="middle">接受 / 拒绝</text>
+
+      <text x="36" y="378" fontFamily={MONO} fontSize="9" fill={muted}>
+        拒绝第九通后，守盒还是换盒
+      </text>
+    </g>
+  );
+}
+
+function BoxHotlineBeat2() {
+  // 技术决策：透明公式 + 规则引擎三端复用
+  return (
+    <g>
+      <text x="36" y="58" fontFamily={MONO} fontSize="9" fill={muted}>
+        报价可复算，规则与界面分离
+      </text>
+
+      <rect x="36" y="80" width="568" height="88" rx="12" fill={surface} stroke={line} />
+      <text x="56" y="110" fontFamily={MONO} fontSize="10" fill={ink}>未开总额 ÷ 未开盒数 × 轮次系数</text>
+      <text x="56" y="134" fontFamily={MONO} fontSize="9" fill={accent}>65% 72% 78% 83% 88% 92% 95% 98% 100%</text>
+      <text x="56" y="154" fontFamily={MONO} fontSize="8" fill={muted}>向下截到三位有效数字 · 金额用整数分</text>
+
+      <rect x="232" y="192" width="176" height="52" rx="12" fill={surface} stroke={accent} />
+      <text x="320" y="214" fontFamily={SANS} fontSize="11" fontWeight="600" fill={ink} textAnchor="middle">规则引擎 engine.js</text>
+      <text x="320" y="232" fontFamily={MONO} fontSize="8" fill={muted} textAnchor="middle">与界面独立</text>
+      <line x1="320" y1="244" x2="135" y2="280" stroke={lineStrong} strokeWidth="1.5" />
+      <line x1="320" y1="244" x2="320" y2="280" stroke={lineStrong} strokeWidth="1.5" />
+      <line x1="320" y1="244" x2="505" y2="280" stroke={lineStrong} strokeWidth="1.5" />
+
+      {[
+        ['H5', 'Canvas · Web Audio', 60],
+        ['微信小程序', 'WXML / WXSS', 245],
+        ['抖音小游戏', '独立画布', 430],
+      ].map(([name, sub, x]) => (
+        <g key={name}>
+          <rect x={x} y="280" width="150" height="48" rx="10" fill={surface} stroke={line} />
+          <text x={x + 75} y="302" fontFamily={SANS} fontSize="10" fontWeight="600" fill={ink} textAnchor="middle">{name}</text>
+          <text x={x + 75} y="318" fontFamily={MONO} fontSize="8" fill={muted} textAnchor="middle">{sub}</text>
+        </g>
+      ))}
+
+      <text x="36" y="378" fontFamily={MONO} fontSize="9" fill={muted}>
+        同一套规则，三端复用
+      </text>
+    </g>
+  );
+}
+
+function BoxHotlineBeat3() {
+  // 结果：可玩原型，多端工程
+  return (
+    <g>
+      <text x="36" y="58" fontFamily={MONO} fontSize="9" fill={muted}>
+        H5 原型 + 小程序工程 + 抖音工程
+      </text>
+
+      {/* H5 试玩屏 */}
+      <rect x="36" y="80" width="300" height="220" rx="12" fill={paper} stroke={line} />
+      <text x="56" y="104" fontFamily={MONO} fontSize="8" fill={muted}>双 BGM · 紧张段切换</text>
+      {Array.from({ length: 12 }).map((_, i) => {
+        const c = i % 4, r = Math.floor(i / 4);
+        return (
+          <rect key={i} x={56 + c * 64} y={116 + r * 34} width="52" height="26" rx="4" fill={surface} stroke={line} />
+        );
+      })}
+      <rect x="56" y="240" width="260" height="36" rx="18" fill={accent} />
+      <text x="186" y="263" fontFamily={SANS} fontSize="10" fontWeight="500" fill={accentInk} textAnchor="middle">报价：接受还是再开？</text>
+
+      {/* 平台芯片 */}
+      <rect x="360" y="80" width="244" height="56" rx="12" fill={surface} stroke={line} />
+      <text x="380" y="104" fontFamily={SANS} fontSize="11" fontWeight="600" fill={ink}>微信小程序</text>
+      <text x="380" y="122" fontFamily={MONO} fontSize="8" fill={muted}>离线可玩 · 逻辑已验证</text>
+      <rect x="360" y="148" width="244" height="56" rx="12" fill={surface} stroke={line} />
+      <text x="380" y="172" fontFamily={SANS} fontSize="11" fontWeight="600" fill={ink}>抖音小游戏</text>
+      <text x="380" y="190" fontFamily={MONO} fontSize="8" fill={muted}>独立工程 · 本地榜单</text>
+      <rect x="360" y="224" width="244" height="40" rx="20" fill="none" stroke={accent} />
+      <text x="482" y="249" fontFamily={SANS} fontSize="11" fontWeight="600" fill={accent} textAnchor="middle">可玩原型 · 非已上架</text>
+
+      <rect x="36" y="316" width="568" height="36" rx="12" fill={surface} stroke={line} />
+      <text x="56" y="338" fontFamily={MONO} fontSize="8" fill={muted}>刷新保留未结束本局 · 已结算不重复入账 · 排行榜无账号登录</text>
+
+      <text x="36" y="378" fontFamily={MONO} fontSize="9" fill={muted}>
+        规则透明可复算，边界写清楚
       </text>
     </g>
   );
@@ -696,6 +1241,9 @@ const VARIANTS = {
   storyboard: [StoryboardBeat0, StoryboardBeat1, StoryboardBeat2, StoryboardBeat3],
   miniapp: [MiniappBeat0, MiniappBeat1, MiniappBeat2, MiniappBeat3],
   thisSite: [ThisSiteBeat0, ThisSiteBeat1, ThisSiteBeat2, ThisSiteBeat3],
+  elementRef: [ElementRefBeat0, ElementRefBeat1, ElementRefBeat2, ElementRefBeat3],
+  astraDiary: [AstraDiaryBeat0, AstraDiaryBeat1, AstraDiaryBeat2, AstraDiaryBeat3],
+  boxHotline: [BoxHotlineBeat0, BoxHotlineBeat1, BoxHotlineBeat2, BoxHotlineBeat3],
 };
 
 export default function ProjectPreview({ variant = 'storyboard', beat = 0 }) {
@@ -705,6 +1253,9 @@ export default function ProjectPreview({ variant = 'storyboard', beat = 0 }) {
     storyboard: '短剧分镜生成器预览',
     miniapp: '测试类小程序预览',
     thisSite: '本站预览',
+    elementRef: 'Element Ref 插件预览',
+    astraDiary: '群星日记应用预览',
+    boxHotline: '见好就收游戏预览',
   };
 
   return (

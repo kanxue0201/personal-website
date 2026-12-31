@@ -29,7 +29,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="shell footer__inner">
         <p className="t-small">
-          © {new Date().getFullYear()} {profile.name}
+          © <span suppressHydrationWarning>{new Date().getFullYear()}</span> {profile.name}
         </p>
         <p className="t-small">本站无 Cookie、无跟踪、无外部字体</p>
         <p className="t-small">

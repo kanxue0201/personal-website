@@ -58,7 +58,7 @@ export default function AboutPage() {
         <div className="rule" />
 
         <p className="t-body" style={{ marginTop: 32 }}>
-          项目都在<Link className="link-underline" href="/work">工作</Link>里，
+          项目都在<Link className="link-underline" href="/work">作品</Link>里，
           写下来的判断在<Link className="link-underline" href="/notes">笔记</Link>里，
           有事可以直接发邮件：<a className="link-underline" href={`mailto:${profile.email}`}>{profile.email}</a>。
         </p>

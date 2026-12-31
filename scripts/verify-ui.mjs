@@ -181,12 +181,12 @@ async function main() {
     );
     check('Hero 标题字号足够大', parseFloat(heroName) >= 72, heroName);
 
-    await page.scrollTo("document.querySelectorAll('.scene')[0].offsetTop + window.innerHeight * 1.1");
-    await page.shot('02-home-scene-storyboard');
-    const beat = await page.evaluate(
-      "document.querySelectorAll('.scene')[0].querySelector('.beat[data-active=\"true\"] .beat__label')?.textContent || ''",
+    await page.scrollTo("document.getElementById('work').offsetTop");
+    await page.shot('02-home-work-grid');
+    const homeCards = await page.evaluate(
+      "document.querySelectorAll('#work .card-project').length",
     );
-    check('滚动叙事切到了某一拍', beat.length > 0, beat);
+    check('首页作品速览六张卡', homeCards === 6, `cards=${homeCards}`);
 
     await page.scrollTo("document.getElementById('stack').offsetTop");
     await page.shot('03-home-stack');
@@ -217,6 +217,12 @@ async function main() {
     // ---- 详情整页 ----
     await page.goto(`${BASE}/work/storyboard`);
     await page.shot('08-detail-page');
+    await page.goto(`${BASE}/work/element-ref`);
+    await page.shot('08b-detail-element-ref');
+    await page.goto(`${BASE}/work/astra-diary`);
+    await page.shot('08c-detail-astra-diary');
+    await page.goto(`${BASE}/work/box-hotline`);
+    await page.shot('08d-detail-box-hotline');
 
     // ---- 笔记 ----
     await page.goto(`${BASE}/notes`);
@@ -246,22 +252,22 @@ async function main() {
     await page.viewport(768, 1024);
     await page.goto(`${BASE}/`);
     await page.shot('15-home-768-top');
-    await page.scrollTo("document.querySelectorAll('.scene')[0].offsetTop + window.innerHeight * 0.9");
-    await page.shot('16-home-768-scene');
+    await page.scrollTo("document.getElementById('work').offsetTop");
+    await page.shot('16-home-768-work');
 
     // ---- 375 ----
     await page.viewport(390, 844);
     await page.goto(`${BASE}/`);
     await page.shot('17-home-390-top');
-    const mobileScene = await page.evaluate(
-      "(() => { const s = document.querySelectorAll('.scene')[0]; window.scrollTo(0, s.offsetTop + 60); return true; })()",
+    await page.evaluate(
+      "(() => { const s = document.getElementById('work'); window.scrollTo(0, s.offsetTop + 60); return true; })()",
     );
     await sleep(800);
-    await page.shot('18-home-390-scene');
-    const stacked = await page.evaluate(
-      "Array.from(document.querySelectorAll('.scene')[0].querySelectorAll('.beat')).filter(b => parseFloat(getComputedStyle(b).opacity) > 0.5).length",
+    await page.shot('18-home-390-work');
+    const mobileCards = await page.evaluate(
+      "document.querySelectorAll('#work .card-project').length",
     );
-    check('移动端四拍同时展开', stacked === 4, `visible=${stacked}`);
+    check('移动端作品速览六张卡', mobileCards === 6, `cards=${mobileCards}`);
     check('移动端导航折叠成汉堡', await page.evaluate(
       "getComputedStyle(document.querySelector('.nav__burger')).display !== 'none'",
     ));
