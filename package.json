@@ -8,7 +8,11 @@
     "build": "next build",
     "start": "next start -p 3210",
     "check:contrast": "node scripts/check-contrast.mjs",
-    "verify:ui": "node scripts/verify-ui.mjs"
+    "verify:ui": "node scripts/verify-ui.mjs",
+    "note": "node scripts/note.mjs",
+    "build:worker": "opennextjs-cloudflare build",
+    "preview:worker": "opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy"
   },
   "dependencies": {
     "framer-motion": "11.11.17",
@@ -17,8 +21,10 @@
     "react-dom": "18.3.1"
   },
   "devDependencies": {
+    "@opennextjs/cloudflare": "1.15.0",
     "autoprefixer": "10.4.20",
     "postcss": "8.4.49",
-    "tailwindcss": "3.4.17"
+    "tailwindcss": "3.4.17",
+    "wrangler": "4.59.2"
   }
 }

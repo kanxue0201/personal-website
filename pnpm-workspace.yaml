@@ -1,0 +1,9 @@
+# pnpm 11 设置（package.json 的 pnpm 字段已不再读取）。
+# allowBuilds 是 pnpm 11 的构建脚本白名单（取代旧 onlyBuiltDependencies）。
+# Windows 无符号链接权限：用 hoisted 平铺 node_modules，避免 Next standalone 复制时 EPERM symlink。
+nodeLinker: hoisted
+
+allowBuilds:
+  esbuild: true
+  sharp: true
+  workerd: true
